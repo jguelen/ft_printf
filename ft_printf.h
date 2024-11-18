@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:22:02 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/17 15:47:57 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/11/18 10:19:55 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,11 @@
 # define HEXA_UP "0123456789ABCDEF"
 # define HEXA_LOW "0123456789abcdef"
 
-typedef enum	e_printf_spec
+typedef enum e_printf_spec
 {
 	PRINTF_NOSPEC	= 0,
 	PRINTF_CHAR		= 1,
-	PRINTF_STRING 	= 2,
+	PRINTF_STRING	= 2,
 	PRINTF_POINTER	= 3,
 	PRINTF_INT		= 4,
 	PRINTF_UINT		= 5,
@@ -34,7 +34,7 @@ typedef enum	e_printf_spec
 	PRINTF_PERCENT	= 8
 }	t_printf_spec;
 
-typedef enum	e_printf_flags
+typedef enum e_printf_flags
 {
 	PRINTF_NOFLAG	= 0,
 	PRINTF_PLUS		= 1,
@@ -45,7 +45,7 @@ typedef enum	e_printf_flags
 	PRINTF_DOT		= 32,
 }	t_printf_flags;
 
-typedef union	u_printf_var
+typedef union u_printf_var
 {
 	char			c;
 	char			*s;
@@ -54,7 +54,7 @@ typedef union	u_printf_var
 	unsigned int	u;
 }	t_printf_var;
 
-typedef struct	s_printf_format
+typedef struct s_printf_format
 {
 	t_printf_flags	flags;
 	t_printf_spec	spec;
