@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:22:02 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/23 16:52:22 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/11/27 14:41:49 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # define PRINTF_FLAGS "-0# +"
 # define HEXA_UP "0123456789ABCDEF"
 # define HEXA_LOW "0123456789abcdef"
+# define HEX_LEN 16
 
 typedef enum e_printf_spec
 {
