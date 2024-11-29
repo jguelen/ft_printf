@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:22:02 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/27 14:41:49 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/11/29 16:11:12 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <stdarg.h>
 
 # define PRINTF_SPECLIST "cspdiuxX%"
-# define PRINTF_FLAGS "-0# +"
+# define PRINTF_FLAGS "0-#+ "
 # define HEXA_UP "0123456789ABCDEF"
 # define HEXA_LOW "0123456789abcdef"
 # define HEX_LEN 16
@@ -63,7 +63,7 @@ typedef struct s_printf_format
 	int				precision;
 	int				prefix_len;
 	int				total_len;
-	int				width;
+	int				minwidth;
 	char			*prefix;
 }	t_printf_format;
 

@@ -6,39 +6,33 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:39:10 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/27 14:54:04 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/11/29 09:56:30 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-/*Does not deal with overflows but doesn't need to.*/
-unsigned long long	ft_ull_pow(unsigned long long n, int power)
+int	ft_put_ull_base_fd(unsigned long long n, char *base, int base_size, int fd)
 {
 	unsigned long long	calc;
-	int					i_pow;
+	char				buf[20];
+	int					i;
 
-	calc = 1;
-	i_pow = 1;
-	if (power < 0)
-		return (0);
-	while (i_pow++ <= power)
-		calc *= n;
-	return (calc);
-}
-
-int	ft_ull_dlen_hexa(unsigned long long n)
-{
-	int	len;
-
-	len = 0;
 	if (n == 0)
+		ft_putchar_fd('0', fd);
 		return (1);
-	while (n != 0 && len++)
-		n /= HEX_LEN;
-	return (len);
+	calc = n;
+	i = 19;
+	while (calc != 0)
+	{
+		buf[i--] = calc % base_size;
+		calc /= base_size;
+	}
+	i++;
+	write(fd, buf + i, 20 - i);
+	return (n);
 }
-
+/*
 #include <stdio.h>
 
 int	main(void)
@@ -50,4 +44,4 @@ int	main(void)
 	i = printf("%#X", n);
 	printf("\n%d", i);
 	return (0);
-}
+}*/
