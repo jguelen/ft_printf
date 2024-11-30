@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:38:17 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/30 16:52:31 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/11/30 17:30:41 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,48 @@ static t_printf_flag	ft_get_flag(char c)
 
 static t_printf_spec	ft_get_spec(char c)
 {
-	
+	if (c == 'c')
+		return (PRINTF_CHARSPEC);
+	if (c == 's')
+		return (PRINTF_STRINGSPEC);
+	if (c == 'p')
+		return (PRINTF_POINTERSPEC);
+	if (c == 'd' || c == 'i')
+		return (PRINTF_INTSPEC);
+	if (c == 'u')
+		return (PRINTF_UINTSPEC);
+	if (c == 'x')
+		return (PRINTF_HEXA_LOWSPEC);
+	if (c == 'X')
+		return (PRINTF_HEXA_UPSPEC);
+	if (c == '%')
+		return (PRINTF_PERCENTSPEC);
 	return (PRINTF_NOSPEC);
+}
+
+static t_printf_var	ft_get_var(t_printf_spec specifier, va_list *arg_list)
+{
+	t_printf_var	var;
+
+	var.p = NULL;
+	if (specifier == PRINTFCHARSPEC)
+		var = va_arg(*arg_list, char);
+	else if (specifier == PRINTF_STRINGSPEC)
+		var.s = va_arg(*arg_list, char *);
+	else if (specifier == PRINTF_POINTERSPEC)
+		var.p = va_arg(*arg_list, void *);
+	else if (specifier == PRINTF_INTSPEC)
+		var.i = va_arg(*arg_list, char *);
+	else if (specifier == PRINTF_UINTSPEC || specifier == PRINTF_HEXA_LOWSPEC
+		|| specifier == PRINTF_HEXA_UPSPEC)
+		var.u = va_arg(*arg_list, unsigned int);
 }
 
 /*an atoi-like would work here because no consideration is to be given to 
 characters in isspace since we start by testing a digit (same therefore goes for
 negative field widths). Overflow is detected by the real printf*/
-/*ft_printf_atoi should return -1 in case of overflow.*/
-/*TODO deal with the caseS where * gives out a negative number -> return -1*/
+/*ft_printf_atoi should return an identifiable error in case of overflow.*/
+/*TODO deal with the caseS where * gives out a negative number*/
 static void	ft_getprintf_format(const char **s, t_printf_format *format,
 	va_list *arg_list)
 {
@@ -64,7 +97,7 @@ static void	ft_getprintf_format(const char **s, t_printf_format *format,
 	if (*tmp && ft_strchr(PRINTF_SPECLIST, *tmp))
 	{
 		format->var = ft_get_var(format->specifier, arg_list);
-		*s = tmp;
+		*s = tmp + 1;
 	}
 }
 

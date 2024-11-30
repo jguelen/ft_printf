@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:22:02 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/30 15:37:05 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/11/30 17:21:14 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,15 +56,17 @@ typedef union u_printf_var
 	unsigned int	u;
 }	t_printf_var;
 
+/*precision and minwith are to store integers but use long
+to deal with errors.*/
 typedef struct s_printf_format
 {
 	t_printf_flags	flags;
-	t_printf_spec	spec;
+	t_printf_spec	specifier;
 	t_printf_var	var;
-	int				precision;
+	long			precision;
 	int				prefix_len;
 	int				total_len;
-	int				minwidth;
+	long			minwidth;
 	char			*prefix;
 }	t_printf_format;
 
