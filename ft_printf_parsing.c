@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:38:17 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/30 17:30:41 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/01 10:41:09 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,14 +80,14 @@ static void	ft_getprintf_format(const char **s, t_printf_format *format,
 	while (*tmp && ft_strchr(PRINTF_FLAGS, *tmp))
 		format->flags |= ft_get_flag(*tmp++);
 	if (*tmp == '*')
-		format->minwidth = va_args(*arg_list, int);
+		format->minwidth = (long)va_args(*arg_list, int);
 	else if (ft_isdigit(*tmp))
 		format->minwidth = ft_printf_atoi(tmp, &tmp);
 	if (*tmp == '.')
 	{
 		format->flags |= PRINTF_DOTFLAG;
 		if (*tmp == '*')
-			format->precision = va_args(*arg_list, int);
+			format->precision = (long)va_args(*arg_list, int);
 		else if (ft_isdigit(*tmp))
 			format->precision = ft_printf_atoi(tmp, &tmp);
 		else

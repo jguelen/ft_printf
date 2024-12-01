@@ -18,7 +18,7 @@
 # include <limits.h>
 
 # define PRINTF_SPECLIST "cspdiuxX%"
-# define PRINTF_FLAGS "0-#+ "
+# define PRINTF_FLAGS "#+ -0"
 # define HEXA_UP "0123456789ABCDEF"
 # define HEXA_LOW "0123456789abcdef"
 # define HEX_LEN 16

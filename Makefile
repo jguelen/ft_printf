@@ -7,6 +7,8 @@ SOURCES =
 BONUSSOURCES = 
 BONUSOBJ = $(BONUSSOURCES:.c=.o)
 OBJECTS = $(SOURCES:.c=.o)
+LIBDIR = ./libft/
+LIBFT = libft.a
 
 all: $(NAME)
 
