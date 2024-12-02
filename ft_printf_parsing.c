@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:38:17 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/01 10:41:09 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/02 15:36:22 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,11 +66,6 @@ static t_printf_var	ft_get_var(t_printf_spec specifier, va_list *arg_list)
 		var.u = va_arg(*arg_list, unsigned int);
 }
 
-/*an atoi-like would work here because no consideration is to be given to 
-characters in isspace since we start by testing a digit (same therefore goes for
-negative field widths). Overflow is detected by the real printf*/
-/*ft_printf_atoi should return an identifiable error in case of overflow.*/
-/*TODO deal with the caseS where * gives out a negative number*/
 static void	ft_getprintf_format(const char **s, t_printf_format *format,
 	va_list *arg_list)
 {
@@ -97,7 +92,7 @@ static void	ft_getprintf_format(const char **s, t_printf_format *format,
 	if (*tmp && ft_strchr(PRINTF_SPECLIST, *tmp))
 	{
 		format->var = ft_get_var(format->specifier, arg_list);
-		*s = tmp + 1;
+		*s = tmp;
 	}
 }
 
