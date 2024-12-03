@@ -92,7 +92,7 @@ static void	ft_getprintf_format(const char **s, t_printf_format *format,
 	if (*tmp && ft_strchr(PRINTF_SPECLIST, *tmp))
 	{
 		format->var = ft_get_var(format->specifier, arg_list);
-		*s = tmp;
+		*s = tmp + 1;
 	}
 }
 

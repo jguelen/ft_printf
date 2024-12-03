@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:32:35 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/02 17:27:29 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/03 13:58:52 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	ft_print_printf_format(t_printf_format *format)
 
 	if (check_minwidth_and_precision(format))
 		return (-1);
-	return (printspec[](format));
+	return (printspec[format->specifier](format));
 }
 
 __attribute__((format(printf, 1, 2))) int	ft_printf(const char *s, ...)

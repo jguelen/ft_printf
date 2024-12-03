@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:22:02 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/02 17:25:24 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/03 14:36:56 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,10 +70,10 @@ typedef struct s_printf_format
 	char			*prefix;
 }	t_printf_format;
 
-int	ft_printf(const char *s, ...);
+__attribute__((format(printf, 1, 2))) int	ft_printf(const char *s, ...);
 
 /*ft_printf_parsing*/
-__attribute__((format(printf, 1, 2))) int	ft_printf_parsing(const char *s,
+int	ft_printf_parsing(const char *s,
 		t_printf_format *format, va_list *arg_list);
 
 #endif
