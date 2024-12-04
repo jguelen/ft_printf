@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:38:17 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/02 15:36:22 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/04 09:53:52 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ static t_printf_var	ft_get_var(t_printf_spec specifier, va_list *arg_list)
 	else if (specifier == PRINTF_UINTSPEC || specifier == PRINTF_HEXA_LOWSPEC
 		|| specifier == PRINTF_HEXA_UPSPEC)
 		var.u = va_arg(*arg_list, unsigned int);
+	return (var);
 }
 
 static void	ft_getprintf_format(const char **s, t_printf_format *format,

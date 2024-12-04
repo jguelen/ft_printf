@@ -59,6 +59,10 @@ void	ft_putchar_fd(char c, int fd);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
+int	max_int(int a, int b);
+int	min_int(int a, int b);
+long	max_long(long a, long b);
+long	min_long(long a, long b);
 /*BONUS*/
 t_list	*ft_lstnew(void *content);
 void	ft_lstadd_front(t_list **lst, t_list *new);
