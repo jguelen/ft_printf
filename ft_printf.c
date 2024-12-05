@@ -30,16 +30,16 @@ static	int	check_minwidth_and_precision(t_printf_format *format)
 
 int	ft_print_printf_format(t_printf_format *format)
 {
-	static int (*const	printspec[])(t_printf_format *format) = {\
-		[PRINTF_NOSPEC] = &ft_printf_badspec, \
-		[PRINTF_CHARSPEC] = &ft_printf_char, \
-		[PRINTF_STRINGSPEC] = &ft_printf_string, \
-		[PRINTF_POINTERSPEC] = &ft_printf_ptr, \
-		[PRINTF_INTSPEC] = &ft_printf_int, \
-		[PRINTF_UINTSPEC] = &ft_printf_uint, \
-		[PRINTF_HEXA_LOWSPEC] = &ft_printf_hexa_low, \
-		[PRINTF_HEXA_UPSPEC] = &ft_printf_hexa_up, \
-		[PRINTF_HEXA_PERCENTSPEC] = &ft_printf_percent, \
+	static int (*const	printspec[])(t_printf_format *format) = {
+		[PRINTF_NOSPEC] = &ft_printf_badspec,
+		[PRINTF_CHARSPEC] = &ft_printf_char,
+		[PRINTF_STRINGSPEC] = &ft_printf_string,
+		[PRINTF_POINTERSPEC] = &ft_printf_ptr,
+		[PRINTF_INTSPEC] = &ft_printf_int,
+		[PRINTF_UINTSPEC] = &ft_printf_uint,
+		[PRINTF_HEXA_LOWSPEC] = &ft_printf_hexa_low,
+		[PRINTF_HEXA_UPSPEC] = &ft_printf_hexa_up,
+		[PRINTF_HEXA_PERCENTSPEC] = &ft_printf_percent,
 		};
 
 	if (check_minwidth_and_precision(format))

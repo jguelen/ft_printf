@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:22:02 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/04 13:14:14 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/05 14:15:21 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@
 # define PRINTF_FLAGS "#+ -0"
 # define HEXA_UP "0123456789ABCDEF"
 # define HEXA_LOW "0123456789abcdef"
+# define HEXA_RADIX_LOW "0x"
+# define HEXA_RADIX_UP "0X"
 # define HEX_LEN 16
 
 typedef enum e_printf_spec
@@ -75,5 +77,7 @@ int	ft_printf(const char *s, ...);
 /*ft_printf_parsing*/
 int	ft_printf_parsing(const char *s, t_printf_format *format,
 		va_list *arg_list);
-
+/*ft_printf_utils*/
+/*Takes precision into account when relevant.*/
+int var_len(t_printf_format *format);
 #endif

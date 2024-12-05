@@ -6,11 +6,12 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 11:40:22 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/25 13:46:38 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/05 18:09:28 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
 
 int	ft_printf_str(const char *str)
 {
@@ -24,4 +25,14 @@ int	ft_printf_str(const char *str)
 	while (s[len])
 		len++;
 	return ((int)write(1, s, len));
+}
+
+
+int	ft_printf_string(t_printf_format *format)
+{
+	len = var_len(format);
+	len += ;
+	if ()
+		ft_print_space();
+	
 }
