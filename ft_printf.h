@@ -67,27 +67,27 @@ typedef struct s_printf_format
 	t_printf_var	var;
 	long			minwidth;
 	long			precision;
-	char			*prefix;
+	char			prefix[3];
 	int				prefix_len;
 	int				total_len;
 }	t_printf_format;
 
-int	ft_printf(const char *s, ...);
+int		ft_printf(const char *s, ...);
 
 /*ft_printf_parsing*/
-int	ft_printf_parsing(const char *s, t_printf_format *format,
-		va_list *arg_list);
+int		ft_printf_parsing(const char *s, t_printf_format *format,
+			va_list *arg_list);
 /*ft_printf_utils*/
 /*Takes precision into account when relevant.*/
-int var_len(t_printf_format *format);
-
-int	ft_printf_badspec(t_printf_format *format);
-int	ft_printf_char(t_printf_format *format);
-int	ft_printf_string(t_printf_format *format);
-int	ft_printf_ptr(t_printf_format *format);
-int	ft_printf_int(t_printf_format *format);
-int	ft_printf_uint(t_printf_format *format);
-int	ft_printf_hexa_low(t_printf_format *format);
-int	ft_printf_hexa_up(t_printf_format *format);
-int	ft_printf_percent(t_printf_format *format);
+int		var_len(t_printf_format *format);
+void	get_prefix_format(t_printf_format *format);
+int		ft_printf_badspec(t_printf_format *format);
+int		ft_printf_char(t_printf_format *format);
+int		ft_printf_string(t_printf_format *format);
+int		ft_printf_ptr(t_printf_format *format);
+int		ft_printf_int(t_printf_format *format);
+int		ft_printf_uint(t_printf_format *format);
+int		ft_printf_hexa_low(t_printf_format *format);
+int		ft_printf_hexa_up(t_printf_format *format);
+int		ft_printf_percent(t_printf_format *format);
 #endif

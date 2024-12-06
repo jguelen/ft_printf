@@ -54,7 +54,7 @@ static t_printf_var	ft_get_var(t_printf_spec specifier, va_list *arg_list)
 
 	var.p = NULL;
 	if (specifier == PRINTF_CHARSPEC)
-		var = va_arg(*arg_list, char);
+		var.c = va_arg(*arg_list, char);
 	else if (specifier == PRINTF_STRINGSPEC)
 		var.s = va_arg(*arg_list, char *);
 	else if (specifier == PRINTF_POINTERSPEC)

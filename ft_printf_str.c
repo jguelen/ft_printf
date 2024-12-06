@@ -30,8 +30,11 @@ int	ft_printf_str(const char *str)
 
 int	ft_printf_string(t_printf_format *format)
 {
+	int	len;
+
 	len = var_len(format);
-	len += ;
+	get_prefix_format(format);
+	len += format->prefix_len;
 	if ()
 		ft_print_space();
 	
