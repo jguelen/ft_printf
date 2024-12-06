@@ -42,6 +42,7 @@ int	ft_print_printf_format(t_printf_format *format)
 		[PRINTF_PERCENTSPEC] = &ft_printf_percent,
 		};
 
+	get_prefix_format(format);
 	if (check_minwidth_and_precision(format))
 		return (-1);
 	return (printspec[format->specifier](format));
