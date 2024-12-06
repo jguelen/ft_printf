@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:22:02 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/05 14:15:21 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/06 14:47:10 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,4 +80,14 @@ int	ft_printf_parsing(const char *s, t_printf_format *format,
 /*ft_printf_utils*/
 /*Takes precision into account when relevant.*/
 int var_len(t_printf_format *format);
+
+int	ft_printf_badspec(t_printf_format *format);
+int	ft_printf_char(t_printf_format *format);
+int	ft_printf_string(t_printf_format *format);
+int	ft_printf_ptr(t_printf_format *format);
+int	ft_printf_int(t_printf_format *format);
+int	ft_printf_uint(t_printf_format *format);
+int	ft_printf_hexa_low(t_printf_format *format);
+int	ft_printf_hexa_up(t_printf_format *format);
+int	ft_printf_percent(t_printf_format *format);
 #endif

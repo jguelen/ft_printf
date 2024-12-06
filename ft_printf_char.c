@@ -18,7 +18,7 @@ int	ft_printf_percent(t_printf_format *format)
 	return (format->total_len);
 }
 
-int	ft_printf_char(format)
+int	ft_printf_char(t_printf_format *format)
 {
 	int	i;
 

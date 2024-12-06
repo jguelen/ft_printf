@@ -23,6 +23,6 @@ int	ft_print_ptr(void *ptr)
 	ptr_hexa = 0;
 	len = 0;
 	if (ptr == NULL)
-		return (ft_printstr("(nil)");}
+		return (ft_printstr("(nil)"));
 	return(len);
 }

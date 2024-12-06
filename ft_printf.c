@@ -39,7 +39,7 @@ int	ft_print_printf_format(t_printf_format *format)
 		[PRINTF_UINTSPEC] = &ft_printf_uint,
 		[PRINTF_HEXA_LOWSPEC] = &ft_printf_hexa_low,
 		[PRINTF_HEXA_UPSPEC] = &ft_printf_hexa_up,
-		[PRINTF_HEXA_PERCENTSPEC] = &ft_printf_percent,
+		[PRINTF_PERCENTSPEC] = &ft_printf_percent,
 		};
 
 	if (check_minwidth_and_precision(format))
