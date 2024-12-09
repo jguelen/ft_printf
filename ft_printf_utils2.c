@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 17:10:15 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/06 16:32:13 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/09 17:27:45 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,4 +36,5 @@ void	get_prefix_format(t_printf_format *format)
 		format->prefix[0] = ' ';
 		format->prefix_len = 1;
 	}
+	format->total_len += format->prefix_len;
 }

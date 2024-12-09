@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:38:17 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/05 14:49:51 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/09 13:37:33 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,11 +48,10 @@ static t_printf_spec	ft_get_spec(char c)
 	return (PRINTF_NOSPEC);
 }
 
-static t_printf_var	ft_get_var(t_printf_spec specifier, va_list *arg_list)
+static t_printf_var	ft_get_var(t_printf_spec specifier, va_list *arg_list, char c)
 {
 	t_printf_var	var;
 
-	var.p = NULL;
 	if (specifier == PRINTF_CHARSPEC)
 		var.c = va_arg(*arg_list, char);
 	else if (specifier == PRINTF_STRINGSPEC)
@@ -64,6 +63,8 @@ static t_printf_var	ft_get_var(t_printf_spec specifier, va_list *arg_list)
 	else if (specifier == PRINTF_UINTSPEC || specifier == PRINTF_HEXA_LOWSPEC
 		|| specifier == PRINTF_HEXA_UPSPEC)
 		var.u = va_arg(*arg_list, unsigned int);
+	else
+		var.c = c;
 	return (var);
 }
 
@@ -81,18 +82,20 @@ static void	ft_getprintf_format(const char **s, t_printf_format *format,
 		format->minwidth = ft_printf_atoi(tmp, &tmp);
 	if (*tmp == '.')
 	{
-		format->flags |= PRINTF_DOTFLAG;
+		format->flags = (format->flags | PRINTF_DOTFLAG) & ~PRINTF_ZEROFLAG;
 		if (*tmp == '*')
 			format->precision = (long)va_args(*arg_list, int);
 		else if (ft_isdigit(*tmp))
 			format->precision = ft_printf_atoi(tmp, &tmp);
 	}
 	format->specifier = ft_get_spec(*tmp);
-	if (*tmp && ft_strchr(PRINTF_SPECLIST, *tmp))
+	if (*tmp)
 	{
-		format->var = ft_get_var(format->specifier, arg_list);
+		format->var = ft_get_var(format->specifier, arg_list, *tmp);
 		*s = tmp + 1;
 	}
+	format->total_len = var_len(format);
+	get_prefix_format(format);
 }
 
 int	ft_printf_parsing(const char *s, t_printf_format *format, va_list *arg_list)

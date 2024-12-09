@@ -6,22 +6,25 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 11:40:22 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/05 18:09:28 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/09 13:28:55 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_print_space(t_printf_format *format, int len)
+/* c points to the character used to pad*/
+int	ft_pad_char(t_printf_format *format, char *c)
 {
-	int	i;
-
-	i = 0;
-	while ()
-	return (i);
+	while (format->total_len < format->minwidth)
+	{
+		if (write(1, " ", 1) == -1)
+			return (-1);
+		format->total_len++;
+	}
+	return (format->total_len);
 }
 
-int	ft_printf_str(const char *str)
+int	ft_printf_str(const char *str, int maxchar)
 {
 	int		len;
 	char	*s;
@@ -29,8 +32,8 @@ int	ft_printf_str(const char *str)
 	len = 0;
 	s = (char *)str;
 	if (!s)
-		return (ft_printf_str("(null)"));
-	while (s[len])
+		return (ft_printf_str("(null)", INT_MAX));
+	while (s[len] && len < maxchar)
 		len++;
 	return ((int)write(1, s, len));
 }
@@ -38,20 +41,50 @@ int	ft_printf_str(const char *str)
 
 int	ft_printf_string(t_printf_format *format)
 {
-	int	len;
 	int	i;
 
-	len = var_len(format);
-	if ((format->flags & ~PRINTF_MINUSFLAG) == format->flags)
+	i = MAX_INT;
+	if (format->flags & ~PRINTF_MINUSFLAG == format->flags)
 	{
-		i = ft_print_space(format, len);
-		if (i == -1)
+		if (ft_pad_char(format, " ") == -1)
 			return (-1);
-		len += i;
 	}
-	i = ft_printf_str(format->var.s);
-	if ( i == -1)
+	if (format->flags & PRINTF_DOTFLAG)
+		i = (int)format->precision;
+	if (ft_printf_str(format->var.s, i) == -1)
 		return (-1);
-	len += i;
-	format->total_len = len;	
+	if (ft_pad_char(format, " ") == -1)
+		return (-1);
+	return (format->total_len);
 }
+
+int	ft_printf_badspec(t_printf_format *format)
+{
+	return (format->total_len - 1);
+}
+
+/*
+//TODO write field width and precision
+int	ft_printf_badspec(t_printf_format *format)
+{
+	int	i;
+
+	i = 0;
+	if ((format->flags & PRINTF_HASHTAGFLAG) && write(1, "#", 1) == -1)
+		return (-1);
+	if ((format->flags & PRINTF_PLUSFLAG) && write(1, "+", 1) == -1)
+		return (-1);
+	if ((format->flags & PRINTF_SPACEFLAG)
+		&& (format->flags & ~PRINTF_PLUSFLAG) == format->flags
+		&& write(1, " ", 1) == -1)
+		return (-1);
+	if ((format->flags & PRINTF_MINUSFLAG) && write(1, "-", 1) == -1)
+		return (-1);
+	if ((format->flags & PRINTF_ZEROFLAG)
+		&& write(1, "0", 1) == -1)
+		return (-1);
+	// WRITE FIELD WIDTH AND '.'-PRECEDED PRECISION
+	if (write(1, &format->var.c, 1) == -1 && i++)
+		return (-1);
+	return (format->total_len);
+}*/

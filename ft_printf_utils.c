@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 10:39:30 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/05 14:12:30 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/09 16:21:12 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	ft_printf_strlen(char *s, int maxchar)
 	return (len);
 }
 
-static int	ft_int_len(int n, int base_len)
+int	ft_int_len(int n, int base_len)
 {
 	int	len;
 	int	calc;
@@ -39,12 +39,10 @@ static int	ft_int_len(int n, int base_len)
 		calc /= base_len;
 		len++;
 	}
-	if (n < 0)
-		len++;
 	return (len);
 }
 
-static int	ft_uint_len(unsigned int n, int base_len)
+int	ft_uint_len(unsigned int n, int base_len)
 {
 	int				len;
 	unsigned int	calc;
@@ -61,7 +59,7 @@ static int	ft_uint_len(unsigned int n, int base_len)
 	return (len);
 }
 
-static int	ft_ull_len(unsigned long long n, int base_len)
+int	ft_ull_len(unsigned long long n, int base_len)
 {
 	unsigned long long	calc;
 	int					len;
@@ -102,6 +100,5 @@ int	var_len(t_printf_format *format)
 		return (max_int(ft_uint_len(format->var.u, HEX_LEN),
 						format->precision));
 	if (spec == PRINTF_POINTERSPEC)
-		return (max_int(ft_ull_len((unsigned long long)format->var.p, HEX_LEN),
-						format->precision));
+		return (ft_ull_len((unsigned long long)format->var.p, HEX_LEN));
 }
