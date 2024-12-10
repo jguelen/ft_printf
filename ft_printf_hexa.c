@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:39:10 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/29 09:56:30 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/10 16:52:30 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,29 +19,39 @@ int	ft_put_ull_base_fd(unsigned long long n, char *base, int base_size, int fd)
 	int					i;
 
 	if (n == 0)
-		ft_putchar_fd('0', fd);
-		return (1);
+		return (write(fd, "0", 1));
 	calc = n;
 	i = 19;
 	while (calc != 0)
 	{
-		buf[i--] = calc % base_size;
+		buf[i--] = base[calc % base_size];
 		calc /= base_size;
 	}
-	i++;
-	write(fd, buf + i, 20 - i);
-	return (n);
+	return (write(fd, buf + i + 1, 19 - i));
 }
-/*
-#include <stdio.h>
 
-int	main(void)
+int	ft_printf_hexa(t_printf_format *format)
 {
-	int				i;
-	unsigned int	n;
+	int					i;
+	unsigned long long	calc;
 
-	n = 0;
-	i = printf("%#X", n);
-	printf("\n%d", i);
-	return (0);
-}*/
+	calc = (unsigned long long)format->var.u;
+	i = ft_uint_len(calc, HEX_LEN);
+	if (format->flags & ~PRINTF_MINUSFLAG == format->flags)
+	{
+		if ((format->flags & ~PRINTF_ZEROFLAG) == format->flags
+			&& ft_pad_char(format, " ") == -1)
+			return (-1);
+		else if (ft_pad_char(format, "0") == -1)
+			return (-1);
+	if (ft_print_str(format->prefix, INT_MAX) == -1)
+		return (-1);
+	}
+	if (format->specifier == PRINTF_HEXA_UPSPEC 
+		&& ft_put_ull_base_fd(calc, HEXA_UP, HEX_LEN, 1) == -1)
+		return (-1);
+	else if (format->specifier == PRINTF_HEXA_LOWSPEC
+			&& ft_put_ull_base_fd(calc, HEXA_LOW, HEX_LEN, 1) == -1)
+		return (-1);
+	return (ft_pad_char(format, " "));
+}

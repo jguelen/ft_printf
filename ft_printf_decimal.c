@@ -6,16 +6,48 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:52:39 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/09 18:18:01 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/10 13:47:55 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
+static int	ft_display_absint(int n)
+{
+	int		i;
+	int		calc;
+	char	buf[20];
+	int		j;
+
+	i = 0;
+	calc = n;
+	j = 19;
+	if (n == 0)
+		return (write(1, "0", 1));
+	while (calc && i++)
+	{
+		buf[j] = (calc % 10) * (-1 * (n < 0)) + '0';
+		calc /= 10;
+		j--;
+	}
+	return (write(1, buf + j + 1, i));
+}
+
 static int	ft_printf_putint(t_printf_format *format)
 {
-	if ()
+	int		i;
+	int		calc;
+
+	calc = format->var.i;
+	i = ft_int_len(calc, 10) + (calc < 0);
+	if (format->var.i < 0 && write(1, "-", 1) == -1)
 		return (-1);
+	while (i++ < format->precision)
+	{
+		if (write(1, "0", 1))
+			return (-1);
+	}
+	return (ft_display_absint(calc) == -1);
 }
 
 int	ft_printf_int(t_printf_format *format)
@@ -30,17 +62,39 @@ int	ft_printf_int(t_printf_format *format)
 		else if (ft_pad_char(format, "0") == -1)
 			return (-1);
 	}
-	ft_print_str(format->prefix, INT_MAX);
-	if (ft_printf_putint(format) == -1)
+	if (ft_print_str(format->prefix, INT_MAX) == -1
+		|| ft_printf_putint(format) == -1)
 		return (-1);
 	if (format->flags & PRINTF_MINUSFLAG)
-		ft_pad_char(format, " ");
+		return (ft_pad_char(format, " "));
 	return (format->total_len);
 }
 
+/*base is presumed to be a valid base and base_len to be its number
+of "digits"*/
 int	ft_printf_putuint_base(t_printf_format *format, char *base,
 								int base_len)
 {
+	unisigned int	calc;
+	char			buf[20];
+	int				i;
+
+	calc = format->var.u;
+	i = ft_uint_len(n, 10);
+	while (i++ < format->precision)
+	{
+		if (write(1, "0", 1))
+			return (-1);
+	}
+	i = 19;
+	if (n == 0)
+		return (write(1, "0", 1));
+	while (calc)
+	{
+		buf[i--] = base[calc % base_len];
+		calc /= base_len;
+	}
+	return (write(1, buf + i + 1, 19 - i));
 }
 
 int	ft_printf_uint(t_printf_format *format)
@@ -53,6 +107,7 @@ int	ft_printf_uint(t_printf_format *format)
 		else if (ft_pad_char(format, "0") == -1)
 			return (-1);
 	}
-	ft_printf_putuint_base(format, "0123456789", 10);
-	return (format->total_len);
+	if (ft_printf_putuint_base(format, "0123456789", 10) == -1)
+		return (-1);
+	return (ft_pad_char(format, " "));
 }

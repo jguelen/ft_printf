@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 10:39:30 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/09 16:21:12 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/10 10:41:49 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ int	ft_ull_len(unsigned long long n, int base_len)
 	len = 0;
 	calc = n;
 	if (n == 0)
-		return (1);
+		return (ft_strlen("(nil)"));
 	while (calc != 0)
 	{
 		calc /= base_len;

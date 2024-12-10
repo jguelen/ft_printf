@@ -17,7 +17,7 @@ int	ft_pad_char(t_printf_format *format, char *c)
 {
 	while (format->total_len < format->minwidth)
 	{
-		if (write(1, " ", 1) == -1)
+		if (write(1, c, 1) == -1)
 			return (-1);
 		format->total_len++;
 	}
@@ -60,7 +60,7 @@ int	ft_printf_string(t_printf_format *format)
 
 int	ft_printf_badspec(t_printf_format *format)
 {
-	return (format->total_len - 1);
+	return (format->total_len);
 }
 
 /*

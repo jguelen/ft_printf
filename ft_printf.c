@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:32:35 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/03 13:58:52 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/10 16:43:32 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,8 @@ int	ft_print_printf_format(t_printf_format *format)
 		[PRINTF_POINTERSPEC] = &ft_printf_ptr,
 		[PRINTF_INTSPEC] = &ft_printf_int,
 		[PRINTF_UINTSPEC] = &ft_printf_uint,
-		[PRINTF_HEXA_LOWSPEC] = &ft_printf_hexa_low,
-		[PRINTF_HEXA_UPSPEC] = &ft_printf_hexa_up,
+		[PRINTF_HEXA_LOWSPEC] = &ft_printf_hexa,
+		[PRINTF_HEXA_UPSPEC] = &ft_printf_hexa,
 		[PRINTF_PERCENTSPEC] = &ft_printf_percent,
 		};
 

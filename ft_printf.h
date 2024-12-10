@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:22:02 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/09 16:19:25 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/10 16:51:19 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ int		ft_printf_string(t_printf_format *format);
 int		ft_printf_ptr(t_printf_format *format);
 int		ft_printf_int(t_printf_format *format);
 int		ft_printf_uint(t_printf_format *format);
-int		ft_printf_hexa_low(t_printf_format *format);
-int		ft_printf_hexa_up(t_printf_format *format);
+int		ft_printf_hexa(t_printf_format *format);
 int		ft_printf_percent(t_printf_format *format);
+int		ft_put_ull_base_fd(unsigned long long n, char *base, int base_size, int fd);
 #endif

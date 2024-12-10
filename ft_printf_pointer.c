@@ -6,15 +6,12 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:46:34 by jguelen           #+#    #+#             */
-/*   Updated: 2024/11/26 15:53:47 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/10 17:49:47 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-unsigned long
-
-/*TODO*/
 int	ft_print_ptr(void *ptr)
 {
 	int				len;
