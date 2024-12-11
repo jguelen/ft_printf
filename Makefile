@@ -26,7 +26,7 @@ $(NAME): $(LIBFT) $(OBJECTS)
 	$(AR) $(ARFLAGS) $@ $(OBJECTS)
 
 %.o: %.c
-	$(CC) $(CFLAGS) -o $@ -c $< -I $(LIBDIR)
+	$(CC) $(CFLAGS) -o $@ -c $<
 
 $(LIBFT):
 	$(MAKE) -C $(LIBDIR)
