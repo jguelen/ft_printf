@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:38:17 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/09 13:37:33 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/11 14:24:40 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,18 +48,19 @@ static t_printf_spec	ft_get_spec(char c)
 	return (PRINTF_NOSPEC);
 }
 
-static t_printf_var	ft_get_var(t_printf_spec specifier, va_list *arg_list, char c)
+static t_printf_var	ft_get_var(t_printf_spec specifier,
+	va_list *arg_list, char c)
 {
 	t_printf_var	var;
 
 	if (specifier == PRINTF_CHARSPEC)
-		var.c = va_arg(*arg_list, char);
+		var.c = (char)va_arg(*arg_list, int);
 	else if (specifier == PRINTF_STRINGSPEC)
 		var.s = va_arg(*arg_list, char *);
 	else if (specifier == PRINTF_POINTERSPEC)
 		var.p = va_arg(*arg_list, void *);
 	else if (specifier == PRINTF_INTSPEC)
-		var.i = va_arg(*arg_list, char *);
+		var.i = va_arg(*arg_list, int);
 	else if (specifier == PRINTF_UINTSPEC || specifier == PRINTF_HEXA_LOWSPEC
 		|| specifier == PRINTF_HEXA_UPSPEC)
 		var.u = va_arg(*arg_list, unsigned int);
@@ -77,14 +78,14 @@ static void	ft_getprintf_format(const char **s, t_printf_format *format,
 	while (*tmp && ft_strchr(PRINTF_FLAGS, *tmp))
 		format->flags |= ft_get_flag(*tmp++);
 	if (*tmp == '*')
-		format->minwidth = (long)va_args(*arg_list, int);
+		format->minwidth = (long)va_arg(*arg_list, int);
 	else if (ft_isdigit(*tmp))
 		format->minwidth = ft_printf_atoi(tmp, &tmp);
 	if (*tmp == '.')
 	{
 		format->flags = (format->flags | PRINTF_DOTFLAG) & ~PRINTF_ZEROFLAG;
 		if (*tmp == '*')
-			format->precision = (long)va_args(*arg_list, int);
+			format->precision = (long)va_arg(*arg_list, int);
 		else if (ft_isdigit(*tmp))
 			format->precision = ft_printf_atoi(tmp, &tmp);
 	}

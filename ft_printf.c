@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:32:35 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/10 16:43:32 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/11 14:26:13 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,16 +31,16 @@ static	int	check_minwidth_and_precision(t_printf_format *format)
 int	ft_print_printf_format(t_printf_format *format)
 {
 	static int (*const	printspec[])(t_printf_format *format) = {
-		[PRINTF_NOSPEC] = &ft_printf_badspec,
-		[PRINTF_CHARSPEC] = &ft_printf_char,
-		[PRINTF_STRINGSPEC] = &ft_printf_string,
-		[PRINTF_POINTERSPEC] = &ft_printf_ptr,
-		[PRINTF_INTSPEC] = &ft_printf_int,
-		[PRINTF_UINTSPEC] = &ft_printf_uint,
-		[PRINTF_HEXA_LOWSPEC] = &ft_printf_hexa,
-		[PRINTF_HEXA_UPSPEC] = &ft_printf_hexa,
-		[PRINTF_PERCENTSPEC] = &ft_printf_percent,
-		};
+	[PRINTF_NOSPEC] = &ft_printf_badspec,
+	[PRINTF_CHARSPEC] = &ft_printf_char,
+	[PRINTF_STRINGSPEC] = &ft_printf_string,
+	[PRINTF_POINTERSPEC] = &ft_printf_ptr,
+	[PRINTF_INTSPEC] = &ft_printf_int,
+	[PRINTF_UINTSPEC] = &ft_printf_uint,
+	[PRINTF_HEXA_LOWSPEC] = &ft_printf_hexa,
+	[PRINTF_HEXA_UPSPEC] = &ft_printf_hexa,
+	[PRINTF_PERCENTSPEC] = &ft_printf_percent,
+	};
 
 	get_prefix_format(format);
 	if (check_minwidth_and_precision(format))

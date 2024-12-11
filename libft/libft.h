@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/17 16:06:09 by jguelen           #+#    #+#             */
-/*   Updated: 2024/10/23 15:10:45 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/11 14:27:45 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,8 @@ void	ft_putchar_fd(char c, int fd);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
-int	max_int(int a, int b);
-int	min_int(int a, int b);
+int		max_int(int a, int b);
+int		min_int(int a, int b);
 long	max_long(long a, long b);
 long	min_long(long a, long b);
 /*BONUS*/

@@ -6,14 +6,14 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 09:22:02 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/10 16:51:19 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/11 14:22:51 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 
-# include "libft/libft.h"
+# include "libft.h"
 # include <stdarg.h>
 # include <limits.h>
 
@@ -73,17 +73,21 @@ typedef struct s_printf_format
 }	t_printf_format;
 
 int		ft_printf(const char *s, ...);
-
+int		ft_print_printf_format(t_printf_format *format);
 /*ft_printf_parsing*/
 int		ft_printf_parsing(const char *s, t_printf_format *format,
 			va_list *arg_list);
+/*ft_printf_atoi*/
+long	ft_printf_atoi(char *str, char **current);
 /*ft_printf_utils*/
 int		ft_int_len(int n, int base_len);
 int		ft_uint_len(unsigned int n, int base_len);
 int		ft_ull_len(unsigned long long n, int base_len);
 /*Takes precision into account when relevant.*/
 int		var_len(t_printf_format *format);
+/*ft_printf_utils2*/
 void	get_prefix_format(t_printf_format *format);
+/**/
 int		ft_printf_str(const char *str, int maxchar);
 int		ft_pad_char(t_printf_format *format, char *c);
 int		ft_printf_badspec(t_printf_format *format);
@@ -94,5 +98,6 @@ int		ft_printf_int(t_printf_format *format);
 int		ft_printf_uint(t_printf_format *format);
 int		ft_printf_hexa(t_printf_format *format);
 int		ft_printf_percent(t_printf_format *format);
-int		ft_put_ull_base_fd(unsigned long long n, char *base, int base_size, int fd);
+int		ft_put_ull_base_fd(unsigned long long n, char *base,
+			int base_size, int fd);
 #endif

@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 11:40:22 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/09 13:28:55 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/11 14:24:00 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,13 +38,12 @@ int	ft_printf_str(const char *str, int maxchar)
 	return ((int)write(1, s, len));
 }
 
-
 int	ft_printf_string(t_printf_format *format)
 {
 	int	i;
 
-	i = MAX_INT;
-	if (format->flags & ~PRINTF_MINUSFLAG == format->flags)
+	i = INT_MAX;
+	if ((format->flags & ~PRINTF_MINUSFLAG) == format->flags)
 	{
 		if (ft_pad_char(format, " ") == -1)
 			return (-1);
@@ -62,7 +61,6 @@ int	ft_printf_badspec(t_printf_format *format)
 {
 	return (format->total_len);
 }
-
 /*
 //TODO write field width and precision
 int	ft_printf_badspec(t_printf_format *format)

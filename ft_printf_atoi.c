@@ -12,7 +12,7 @@
 
 #include "ft_printf.h"
 
-/*Does not deal with th isspace(3) characters.
+/*Does not deal with the isspace(3) characters.
 * Deals with one - or + sign indicator even if it is useless in the present 
 * case of printf.
 * @RETURN a long castable into an int or LONG_MAX (LONG_MIN) if overflow has
@@ -39,5 +39,6 @@ long	ft_printf_atoi(char *str, char **current)
 		calc = calc * 10 + (*str - '0');
 		str++;
 	}
+	*current = str;
 	return (calc * sign);
 }

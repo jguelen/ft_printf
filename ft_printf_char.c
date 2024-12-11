@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 14:54:42 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/03 15:57:03 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/11 14:16:46 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,6 @@ int	ft_printf_char(t_printf_format *format)
 			if (write(1, " ", 1) == -1)
 				return (-1);
 		}
-	} 
+	}
 	return (i);
 }

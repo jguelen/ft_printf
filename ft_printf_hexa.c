@@ -6,12 +6,13 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:39:10 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/10 16:52:30 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/11 14:18:27 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
+/*Presumes base 10 or higher*/
 int	ft_put_ull_base_fd(unsigned long long n, char *base, int base_size, int fd)
 {
 	unsigned long long	calc;
@@ -37,21 +38,21 @@ int	ft_printf_hexa(t_printf_format *format)
 
 	calc = (unsigned long long)format->var.u;
 	i = ft_uint_len(calc, HEX_LEN);
-	if (format->flags & ~PRINTF_MINUSFLAG == format->flags)
+	if ((format->flags & ~PRINTF_MINUSFLAG) == format->flags)
 	{
 		if ((format->flags & ~PRINTF_ZEROFLAG) == format->flags
 			&& ft_pad_char(format, " ") == -1)
 			return (-1);
 		else if (ft_pad_char(format, "0") == -1)
 			return (-1);
-	if (ft_print_str(format->prefix, INT_MAX) == -1)
-		return (-1);
 	}
-	if (format->specifier == PRINTF_HEXA_UPSPEC 
+	if (ft_printf_str(format->prefix, INT_MAX) == -1)
+		return (-1);
+	if (format->specifier == PRINTF_HEXA_UPSPEC
 		&& ft_put_ull_base_fd(calc, HEXA_UP, HEX_LEN, 1) == -1)
 		return (-1);
 	else if (format->specifier == PRINTF_HEXA_LOWSPEC
-			&& ft_put_ull_base_fd(calc, HEXA_LOW, HEX_LEN, 1) == -1)
+		&& ft_put_ull_base_fd(calc, HEXA_LOW, HEX_LEN, 1) == -1)
 		return (-1);
 	return (ft_pad_char(format, " "));
 }

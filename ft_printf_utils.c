@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 10:39:30 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/10 10:41:49 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/11 14:25:40 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ int	ft_uint_len(unsigned int n, int base_len)
 	return (len);
 }
 
+/*Naming is a bit off since it can only be used for pointers*/
 int	ft_ull_len(unsigned long long n, int base_len)
 {
 	unsigned long long	calc;
@@ -98,7 +99,8 @@ int	var_len(t_printf_format *format)
 		return (max_int(ft_uint_len(format->var.u, 10), format->precision));
 	if (spec == PRINTF_HEXA_LOWSPEC || spec == PRINTF_HEXA_UPSPEC)
 		return (max_int(ft_uint_len(format->var.u, HEX_LEN),
-						format->precision));
+				format->precision));
 	if (spec == PRINTF_POINTERSPEC)
 		return (ft_ull_len((unsigned long long)format->var.p, HEX_LEN));
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: jguelen <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 10:52:39 by jguelen           #+#    #+#             */
-/*   Updated: 2024/12/10 13:47:55 by jguelen          ###   ########.fr       */
+/*   Updated: 2024/12/11 14:20:59 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,12 +57,12 @@ int	ft_printf_int(t_printf_format *format)
 	if ((format->flags & ~PRINTF_MINUSFLAG) == format->flags)
 	{
 		if ((format->flags & ~PRINTF_ZEROFLAG) == format->flags
-				&& ft_pad_char(format, " ") == -1)
+			&& ft_pad_char(format, " ") == -1)
 			return (-1);
 		else if (ft_pad_char(format, "0") == -1)
 			return (-1);
 	}
-	if (ft_print_str(format->prefix, INT_MAX) == -1
+	if (ft_printf_str(format->prefix, INT_MAX) == -1
 		|| ft_printf_putint(format) == -1)
 		return (-1);
 	if (format->flags & PRINTF_MINUSFLAG)
@@ -75,19 +75,19 @@ of "digits"*/
 int	ft_printf_putuint_base(t_printf_format *format, char *base,
 								int base_len)
 {
-	unisigned int	calc;
+	unsigned int	calc;
 	char			buf[20];
 	int				i;
 
 	calc = format->var.u;
-	i = ft_uint_len(n, 10);
+	i = ft_uint_len(calc, 10);
 	while (i++ < format->precision)
 	{
 		if (write(1, "0", 1))
 			return (-1);
 	}
 	i = 19;
-	if (n == 0)
+	if (calc == 0)
 		return (write(1, "0", 1));
 	while (calc)
 	{
@@ -102,7 +102,7 @@ int	ft_printf_uint(t_printf_format *format)
 	if ((format->flags & ~PRINTF_MINUSFLAG) == format->flags)
 	{
 		if ((format->flags & ~PRINTF_ZEROFLAG) == format->flags
-				&& ft_pad_char(format, " ") == -1)
+			&& ft_pad_char(format, " ") == -1)
 			return (-1);
 		else if (ft_pad_char(format, "0") == -1)
 			return (-1);
