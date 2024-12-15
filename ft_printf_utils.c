@@ -19,7 +19,11 @@ static int	ft_printf_strlen(char *s, int maxchar)
 
 	len = 0;
 	if (!s)
-		return (6);
+	{
+		if (maxchar > 5)
+			return (6);
+		return (0);
+	}
 	while (s[len] && len < maxchar)
 		len++;
 	return (len);
@@ -91,7 +95,7 @@ int	var_len(t_printf_format *format)
 		if (format->flags & PRINTF_DOTFLAG)
 			return (ft_printf_strlen(format->var.s, (int)format->precision));
 		else
-			return ((int)ft_strlen(format->var.s));
+			return ((int)ft_printf_strlen(format->var.s, INT_MAX));
 	}
 	if (spec == PRINTF_INTSPEC)
 		return (max_int(ft_int_len(format->var.i, 10), format->precision));

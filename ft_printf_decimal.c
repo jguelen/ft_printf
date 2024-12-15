@@ -9,7 +9,7 @@
 /*   Updated: 2024/12/11 14:20:59 by jguelen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
+#include <stdio.h>
 #include "ft_printf.h"
 
 static int	ft_display_absint(int n)
@@ -24,11 +24,12 @@ static int	ft_display_absint(int n)
 	j = 19;
 	if (n == 0)
 		return (write(1, "0", 1));
-	while (calc && i++)
+	while (calc != 0)
 	{
-		buf[j] = (calc % 10) * (-1 * (n < 0)) + '0';
+		buf[j] = (calc % 10) * (1 - 2 * (n < 0)) + '0';
 		calc /= 10;
 		j--;
+		i++;
 	}
 	return (write(1, buf + j + 1, i));
 }
@@ -44,10 +45,10 @@ static int	ft_printf_putint(t_printf_format *format)
 		return (-1);
 	while (i++ < format->precision)
 	{
-		if (write(1, "0", 1))
+		if (write(1, "0", 1) == -1)
 			return (-1);
 	}
-	return (ft_display_absint(calc) == -1);
+	return (ft_display_absint(calc) + (format->var.i < 0));
 }
 
 int	ft_printf_int(t_printf_format *format)
@@ -59,8 +60,13 @@ int	ft_printf_int(t_printf_format *format)
 		if ((format->flags & ~PRINTF_ZEROFLAG) == format->flags
 			&& ft_pad_char(format, " ") == -1)
 			return (-1);
-		else if (ft_pad_char(format, "0") == -1)
-			return (-1);
+		else if (format->flags & PRINTF_ZEROFLAG)
+		{
+			format->precision = format->minwidth;
+			format->total_len = max_int((int)format->minwidth,
+					format->total_len);
+			format->flags |= PRINTF_DOTFLAG;
+		}
 	}
 	if (ft_printf_str(format->prefix, INT_MAX) == -1
 		|| ft_printf_putint(format) == -1)
@@ -83,7 +89,7 @@ int	ft_printf_putuint_base(t_printf_format *format, char *base,
 	i = ft_uint_len(calc, 10);
 	while (i++ < format->precision)
 	{
-		if (write(1, "0", 1))
+		if (write(1, "0", 1) == -1)
 			return (-1);
 	}
 	i = 19;
@@ -91,8 +97,9 @@ int	ft_printf_putuint_base(t_printf_format *format, char *base,
 		return (write(1, "0", 1));
 	while (calc)
 	{
-		buf[i--] = base[calc % base_len];
+		buf[i] = base[calc % base_len];
 		calc /= base_len;
+		i--;
 	}
 	return (write(1, buf + i + 1, 19 - i));
 }

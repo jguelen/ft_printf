@@ -2,7 +2,7 @@ LIBDIR = ./libft/
 CC = cc
 AR = ar
 ARFLAGS = rcs
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -g
 NAME = libftprintf.a
 SOURCES = ft_printf_atoi.c\
 ft_printf_decimal.c\
@@ -31,9 +31,12 @@ $(NAME): $(LIBFT) $(OBJECTS)
 $(LIBFT):
 	$(MAKE) -C $(LIBDIR)
 
+bonus: $(NAME)
+
 clean:
 	$(MAKE) -C $(LIBDIR) clean
 	rm -f $(OBJECTS) $(BONUSOBJ)
+	@rm -f test
 
 fclean:	clean
 	$(MAKE) -C $(LIBDIR) fclean

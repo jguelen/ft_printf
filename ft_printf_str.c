@@ -31,8 +31,12 @@ int	ft_printf_str(const char *str, int maxchar)
 
 	len = 0;
 	s = (char *)str;
-	if (!s)
-		return (ft_printf_str("(null)", INT_MAX));
+	if (s == NULL)
+	{
+		if (maxchar >= 6)
+			return (ft_printf_str("(null)", INT_MAX));
+		return (0);
+	}
 	while (s[len] && len < maxchar)
 		len++;
 	return ((int)write(1, s, len));

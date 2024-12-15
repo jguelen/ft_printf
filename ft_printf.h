@@ -75,7 +75,7 @@ typedef struct s_printf_format
 int		ft_printf(const char *s, ...);
 int		ft_print_printf_format(t_printf_format *format);
 /*ft_printf_parsing*/
-int		ft_printf_parsing(const char *s, t_printf_format *format,
+int		ft_printf_parsing(char *s, t_printf_format *format,
 			va_list *arg_list);
 /*ft_printf_atoi*/
 long	ft_printf_atoi(char *str, char **current);

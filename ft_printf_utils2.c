@@ -12,6 +12,36 @@
 
 #include "ft_printf.h"
 
+static int	ft_isnumeric_conv(t_printf_format *format)
+{
+	t_printf_spec	spec;
+
+	spec = format->specifier;
+	if (spec == PRINTF_HEXA_LOWSPEC || spec == PRINTF_HEXA_UPSPEC
+		|| spec == PRINTF_INTSPEC || spec == PRINTF_UINTSPEC)
+		return (1);
+	return (0);
+}
+
+static void	get_prefix_format_util(t_printf_format *format)
+{
+	t_printf_spec	spec;
+
+	spec = format->specifier;
+	if (ft_isnumeric_conv(format) && (format->flags & PRINTF_DOTFLAG))
+		format->flags &= ~PRINTF_ZEROFLAG;
+	if (spec == PRINTF_POINTERSPEC)
+	{
+		ft_strlcpy(format->prefix, HEXA_RADIX_LOW, 3);
+		format->prefix_len = 2;
+	}
+	if (spec == PRINTF_INTSPEC
+		|| (spec == PRINTF_POINTERSPEC && format->var.p)
+		|| ((spec == PRINTF_HEXA_LOWSPEC || spec == PRINTF_HEXA_UPSPEC)
+			&& format->var.u))
+		format->total_len += format->prefix_len;
+}
+
 void	get_prefix_format(t_printf_format *format)
 {
 	if ((format->flags & PRINTF_PLUSFLAG)
@@ -36,5 +66,5 @@ void	get_prefix_format(t_printf_format *format)
 		format->prefix[0] = ' ';
 		format->prefix_len = 1;
 	}
-	format->total_len += format->prefix_len;
+	get_prefix_format_util(format);
 }

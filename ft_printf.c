@@ -42,13 +42,13 @@ int	ft_print_printf_format(t_printf_format *format)
 	[PRINTF_PERCENTSPEC] = &ft_printf_percent,
 	};
 
-	get_prefix_format(format);
 	if (check_minwidth_and_precision(format))
 		return (-1);
 	return (printspec[format->specifier](format));
 }
 
-__attribute__((format(printf, 1, 2))) int	ft_printf(const char *s, ...)
+//__attribute__((format(printf, 1, 2))) int	ft_printf(const char *s, ...)
+int	ft_printf(const char *s, ...)
 {
 	va_list			arg_list;
 	int				len;
@@ -57,7 +57,7 @@ __attribute__((format(printf, 1, 2))) int	ft_printf(const char *s, ...)
 	va_start(arg_list, s);
 	if (!s)
 		return (-1);
-	len = ft_printf_parsing(s, &format, &arg_list);
+	len = ft_printf_parsing((char *)s, &format, &arg_list);
 	va_end(arg_list);
 	return (len);
 }

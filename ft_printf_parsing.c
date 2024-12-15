@@ -69,22 +69,22 @@ static t_printf_var	ft_get_var(t_printf_spec specifier,
 	return (var);
 }
 
-static void	ft_getprintf_format(const char **s, t_printf_format *format,
+static void	ft_getprintf_format(char **s, t_printf_format *format,
 	va_list *arg_list)
 {
 	char	*tmp;
 
-	tmp = (char *)s;
+	tmp = (char *)*s;
 	while (*tmp && ft_strchr(PRINTF_FLAGS, *tmp))
 		format->flags |= ft_get_flag(*tmp++);
-	if (*tmp == '*')
+	if (*tmp == '*' && tmp++)
 		format->minwidth = (long)va_arg(*arg_list, int);
 	else if (ft_isdigit(*tmp))
 		format->minwidth = ft_printf_atoi(tmp, &tmp);
-	if (*tmp == '.')
+	if (*tmp == '.' && tmp++)
 	{
 		format->flags = (format->flags | PRINTF_DOTFLAG) & ~PRINTF_ZEROFLAG;
-		if (*tmp == '*')
+		if (*tmp == '*' && tmp++)
 			format->precision = (long)va_arg(*arg_list, int);
 		else if (ft_isdigit(*tmp))
 			format->precision = ft_printf_atoi(tmp, &tmp);
@@ -99,7 +99,7 @@ static void	ft_getprintf_format(const char **s, t_printf_format *format,
 	get_prefix_format(format);
 }
 
-int	ft_printf_parsing(const char *s, t_printf_format *format, va_list *arg_list)
+int	ft_printf_parsing(char *s, t_printf_format *format, va_list *arg_list)
 {
 	int	len;
 	int	i;
@@ -110,7 +110,7 @@ int	ft_printf_parsing(const char *s, t_printf_format *format, va_list *arg_list)
 	while (*s)
 	{
 		i = 0;
-		while (s[i] != '%')
+		while (s[i] && s[i] != '%')
 			i++;
 		i = write(1, s, i);
 		s += i;
