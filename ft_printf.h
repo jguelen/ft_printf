@@ -100,4 +100,5 @@ int		ft_printf_hexa(t_printf_format *format);
 int		ft_printf_percent(t_printf_format *format);
 int		ft_put_ull_base_fd(unsigned long long n, char *base,
 			int base_size, int fd);
+int		ft_isnumeric_conv(t_printf_format *format);
 #endif

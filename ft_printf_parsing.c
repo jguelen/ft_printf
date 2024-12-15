@@ -53,6 +53,7 @@ static t_printf_var	ft_get_var(t_printf_spec specifier,
 {
 	t_printf_var	var;
 
+	ft_bzero(&var, sizeof(t_printf_var));
 	if (specifier == PRINTF_CHARSPEC)
 		var.c = (char)va_arg(*arg_list, int);
 	else if (specifier == PRINTF_STRINGSPEC)

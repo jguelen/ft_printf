@@ -12,7 +12,7 @@
 
 #include "ft_printf.h"
 
-static int	ft_isnumeric_conv(t_printf_format *format)
+int	ft_isnumeric_conv(t_printf_format *format)
 {
 	t_printf_spec	spec;
 

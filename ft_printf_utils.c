@@ -106,5 +106,7 @@ int	var_len(t_printf_format *format)
 				format->precision));
 	if (spec == PRINTF_POINTERSPEC)
 		return (ft_ull_len((unsigned long long)format->var.p, HEX_LEN));
+	if (ft_isnumeric_conv(format) && !format->var.i && !format->var.u)
+		return (0);
 	return (0);
 }

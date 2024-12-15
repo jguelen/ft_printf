@@ -46,10 +46,12 @@ int	ft_printf_hexa(t_printf_format *format)
 		else if (ft_pad_char(format, "0") == -1)
 			return (-1);
 	}
-	if (ft_printf_str(format->prefix, INT_MAX) == -1)
-		return (-1);
-	if (format->specifier == PRINTF_HEXA_UPSPEC
-		&& ft_put_ull_base_fd(calc, HEXA_UP, HEX_LEN, 1) == -1)
+	while (i++ < format->precision)
+		if (write(1, "0", 1) == -1)
+			return (-1);
+	if (ft_printf_str(format->prefix, INT_MAX) == -1
+		|| (format->specifier == PRINTF_HEXA_UPSPEC
+			&& ft_put_ull_base_fd(calc, HEXA_UP, HEX_LEN, 1) == -1))
 		return (-1);
 	else if (format->specifier == PRINTF_HEXA_LOWSPEC
 		&& ft_put_ull_base_fd(calc, HEXA_LOW, HEX_LEN, 1) == -1)

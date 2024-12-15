@@ -47,8 +47,8 @@ int	ft_print_printf_format(t_printf_format *format)
 	return (printspec[format->specifier](format));
 }
 
-//__attribute__((format(printf, 1, 2))) int	ft_printf(const char *s, ...)
-int	ft_printf(const char *s, ...)
+__attribute__((format(printf, 1, 2))) int	ft_printf(const char *s, ...)
+//int	ft_printf(const char *s, ...)
 {
 	va_list			arg_list;
 	int				len;

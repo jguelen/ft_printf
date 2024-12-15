@@ -40,7 +40,7 @@ static int	ft_printf_putint(t_printf_format *format)
 	int		calc;
 
 	calc = format->var.i;
-	i = ft_int_len(calc, 10) + (calc < 0);
+	i = ft_int_len(calc, 10);
 	if (format->var.i < 0 && write(1, "-", 1) == -1)
 		return (-1);
 	while (i++ < format->precision)
@@ -62,12 +62,16 @@ int	ft_printf_int(t_printf_format *format)
 			return (-1);
 		else if (format->flags & PRINTF_ZEROFLAG)
 		{
-			format->precision = format->minwidth;
+			format->precision = max_int((int)format->minwidth,
+					format->precision) - (format->var.i < 0);
 			format->total_len = max_int((int)format->minwidth,
 					format->total_len);
 			format->flags |= PRINTF_DOTFLAG;
 		}
 	}
+	if ((format->flags & PRINTF_DOTFLAG) && !format->precision
+		&& !format->var.i)
+		return (0);
 	if (ft_printf_str(format->prefix, INT_MAX) == -1
 		|| ft_printf_putint(format) == -1)
 		return (-1);
