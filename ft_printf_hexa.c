@@ -38,6 +38,9 @@ int	ft_printf_hexa(t_printf_format *format)
 
 	calc = (unsigned long long)format->var.u;
 	i = ft_uint_len(calc, HEX_LEN);
+	if ((format->flags & PRINTF_DOTFLAG) && (format->precision == 0)
+		&& (format->var.u == 0))
+		format->total_len = 0;
 	if ((format->flags & ~PRINTF_MINUSFLAG) == format->flags)
 	{
 		if ((format->flags & ~PRINTF_ZEROFLAG) == format->flags
@@ -49,6 +52,9 @@ int	ft_printf_hexa(t_printf_format *format)
 	while (i++ < format->precision)
 		if (write(1, "0", 1) == -1)
 			return (-1);
+	if ((format->flags & PRINTF_DOTFLAG) && (format->precision == 0)
+		&& (format->var.u == 0))
+		return (ft_pad_char(format, " "));
 	if (ft_printf_str(format->prefix, INT_MAX) == -1
 		|| (format->specifier == PRINTF_HEXA_UPSPEC
 			&& ft_put_ull_base_fd(calc, HEXA_UP, HEX_LEN, 1) == -1))

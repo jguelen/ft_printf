@@ -48,6 +48,9 @@ static int	ft_printf_putint(t_printf_format *format)
 		if (write(1, "0", 1) == -1)
 			return (-1);
 	}
+	if ((format->flags & PRINTF_DOTFLAG) && (format->precision == 0)
+		&& (format->var.i == 0))
+		return (0);
 	return (ft_display_absint(calc) + (format->var.i < 0));
 }
 
@@ -55,6 +58,9 @@ int	ft_printf_int(t_printf_format *format)
 {
 	if (format->var.i < 0)
 		format->total_len++;
+	if ((format->flags & PRINTF_DOTFLAG) && (format->precision == 0)
+		&& (format->var.i == 0))
+		format->total_len = 0;
 	if ((format->flags & ~PRINTF_MINUSFLAG) == format->flags)
 	{
 		if ((format->flags & ~PRINTF_ZEROFLAG) == format->flags
@@ -69,15 +75,10 @@ int	ft_printf_int(t_printf_format *format)
 			format->flags |= PRINTF_DOTFLAG;
 		}
 	}
-	if ((format->flags & PRINTF_DOTFLAG) && !format->precision
-		&& !format->var.i)
-		return (0);
 	if (ft_printf_str(format->prefix, INT_MAX) == -1
 		|| ft_printf_putint(format) == -1)
 		return (-1);
-	if (format->flags & PRINTF_MINUSFLAG)
-		return (ft_pad_char(format, " "));
-	return (format->total_len);
+	return (ft_pad_char(format, " "));
 }
 
 /*base is presumed to be a valid base and base_len to be its number
@@ -97,6 +98,9 @@ int	ft_printf_putuint_base(t_printf_format *format, char *base,
 			return (-1);
 	}
 	i = 19;
+	if ((format->flags & PRINTF_DOTFLAG) && (format->precision == 0)
+		&& (format->var.u == 0))
+		return (0);
 	if (calc == 0)
 		return (write(1, "0", 1));
 	while (calc)
@@ -110,6 +114,9 @@ int	ft_printf_putuint_base(t_printf_format *format, char *base,
 
 int	ft_printf_uint(t_printf_format *format)
 {
+	if ((format->flags & PRINTF_DOTFLAG) && (format->precision == 0)
+		&& (format->var.u == 0))
+		format->total_len = 0;
 	if ((format->flags & ~PRINTF_MINUSFLAG) == format->flags)
 	{
 		if ((format->flags & ~PRINTF_ZEROFLAG) == format->flags
