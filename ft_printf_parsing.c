@@ -70,6 +70,7 @@ static t_printf_var	ft_get_var(t_printf_spec specifier,
 	return (var);
 }
 
+/*PRINTF_ZEROFLAG only for numerical conv*/
 static void	ft_getprintf_format(char **s, t_printf_format *format,
 	va_list *arg_list)
 {
@@ -121,7 +122,7 @@ int	ft_printf_parsing(char *s, t_printf_format *format, va_list *arg_list)
 			ft_bzero(format, sizeof(t_printf_format));
 			ft_getprintf_format(&s, format, arg_list);
 			i = ft_print_printf_format(format);
-			if (INT_MAX - len < format->total_len || i == -1)
+			if (((INT_MAX - len) < format->total_len) || (i == -1))
 				return (-1);
 			len += format->total_len;
 		}

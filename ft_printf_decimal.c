@@ -43,12 +43,12 @@ static int	ft_printf_putint(t_printf_format *format)
 	i = ft_int_len(calc, 10);
 	if (format->var.i < 0 && write(1, "-", 1) == -1)
 		return (-1);
-	while (i++ < format->precision)
+	while ((format->flags & PRINTF_DOTFLAG) && (i++ < format->precision))
 	{
 		if (write(1, "0", 1) == -1)
 			return (-1);
 	}
-	if ((format->flags & PRINTF_DOTFLAG) && (format->precision == 0)
+	if (((format->flags & PRINTF_DOTFLAG) && (format->precision == 0))
 		&& (format->var.i == 0))
 		return (0);
 	return (ft_display_absint(calc) + (format->var.i < 0));
@@ -68,8 +68,8 @@ int	ft_printf_int(t_printf_format *format)
 			return (-1);
 		else if (format->flags & PRINTF_ZEROFLAG)
 		{
-			format->precision = max_int((int)format->minwidth,
-					format->precision) - (format->var.i < 0);
+			format->precision = max_int(max_int((int)format->minwidth,
+						format->precision), 1) - (format->var.i < 0);
 			format->total_len = max_int((int)format->minwidth,
 					format->total_len);
 			format->flags |= PRINTF_DOTFLAG;

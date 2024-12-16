@@ -21,7 +21,11 @@ int	ft_printf_ptr(t_printf_format	*format)
 		&& ft_pad_char(format, " ") == -1)
 		return (-1);
 	if (ptr_hexa == 0)
-		return (ft_printf_str("(nil)", INT_MAX));
+	{
+		if ((format->flags & ~PRINTF_MINUSFLAG) == format->flags)
+			ft_pad_char(format, " ");
+		return (ft_printf_str("(nil)", INT_MAX), ft_pad_char(format, " "));
+	}
 	if (ft_printf_str(format->prefix, INT_MAX) == -1
 		|| ft_put_ull_base_fd(ptr_hexa, HEXA_LOW, HEX_LEN, 1) == -1)
 		return (-1);
